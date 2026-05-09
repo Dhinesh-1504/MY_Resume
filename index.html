@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhinesh M — Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Instrument Sans', sans-serif;
+    background: #f2f0eb;
+    padding: 2.5rem 1.5rem;
+    min-height: 100vh;
+    color: #0a0a0a;
+  }
+  .resume {
+    background: #fff;
+    max-width: 820px;
+    margin: 0 auto;
+    border: 0.5px solid #e0ddd8;
+    box-shadow: 0 2px 24px rgba(0,0,0,0.07);
+  }
+  .top-bar { background: #0F6E56; height: 6px; }
+  .hero {
+    padding: 2.5rem 3rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 0.5px solid #e8e5e0;
+  }
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #0a0a0a;
+    letter-spacing: -1.5px;
+    line-height: 1;
+  }
+  .hero-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #0F6E56;
+    margin-top: 0.6rem;
+  }
+  .hero-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-end;
+  }
+  .contact-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: #555;
+    font-weight: 300;
+  }
+  .contact-pill i { font-size: 13px; color: #0F6E56; }
+  .content {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+  }
+  .main-col {
+    padding: 2rem 2rem 2rem 3rem;
+    border-right: 0.5px solid #e8e5e0;
+  }
+  .side-col { padding: 2rem 1.8rem; }
+  .sec-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #0F6E56;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sec-title::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: #c8e8de;
+  }
+  .section-block { margin-bottom: 1.8rem; }
+  .job { margin-bottom: 1.5rem; }
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .job-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #0a0a0a;
+  }
+  .job-date { font-size: 0.7rem; color: #999; font-weight: 300; white-space: nowrap; }
+  .job-co { font-size: 0.75rem; color: #0F6E56; font-weight: 500; margin: 2px 0 8px; }
+  .job-bullets { list-style: none; }
+  .job-bullets li {
+    font-size: 0.78rem;
+    color: #444;
+    line-height: 1.65;
+    padding-left: 1rem;
+    position: relative;
+    margin-bottom: 3px;
+  }
+  .job-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 5px;
+    height: 0.5px;
+    background: #0F6E56;
+  }
+  .proj {
+    margin-bottom: 1.2rem;
+    padding: 0.9rem 1rem;
+    border: 0.5px solid #e0ece8;
+    border-radius: 4px;
+    border-left: 3px solid #0F6E56;
+  }
+  .proj-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #0a0a0a;
+  }
+  .proj-tech {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #0F6E56;
+    font-weight: 500;
+    margin: 2px 0 5px;
+  }
+  .proj-desc {
+    font-size: 0.75rem;
+    color: #555;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .edu-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0a0a0a;
+  }
+  .edu-deg { font-size: 0.75rem; color: #555; font-weight: 300; margin: 2px 0; }
+  .edu-year { font-size: 0.7rem; color: #999; font-weight: 300; }
+  .cgpa {
+    display: inline-block;
+    background: #E1F5EE;
+    color: #085041;
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-top: 5px;
+    letter-spacing: 0.5px;
+  }
+  .skill-row { margin-bottom: 0.9rem; }
+  .skill-cat {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #888;
+    font-weight: 500;
+    margin-bottom: 5px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag {
+    font-size: 0.72rem;
+    color: #0a0a0a;
+    background: #f0f0ee;
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-weight: 400;
+  }
+  .cert-line {
+    font-size: 0.78rem;
+    color: #444;
+    font-weight: 300;
+    padding: 5px 0;
+    border-bottom: 0.5px solid #f0ede8;
+    line-height: 1.4;
+  }
+  .cert-line:last-child { border-bottom: none; }
+  .cert-org {
+    font-size: 0.65rem;
+    color: #0F6E56;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    display: block;
+  }
+  .extra-tag {
+    display: inline-block;
+    background: #E1F5EE;
+    color: #085041;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 2px;
+    font-weight: 400;
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .resume { box-shadow: none; border: none; }
+  }
+</style>
+</head>
+<body>
+<div class="resume">
+  <div class="top-bar"></div>
+
+  <div class="hero">
+    <div>
+      <div class="hero-name">Dhinesh M</div>
+      <div class="hero-role">Electronics &amp; Communication Engineering</div>
+    </div>
+    <div class="hero-contacts">
+      <div class="contact-pill"><i class="ti ti-mail"></i>dhinsh.m.2024.ece@rajalakshmi.edu.in</div>
+      <div class="contact-pill"><i class="ti ti-phone"></i>+91 88258 49925</div>
+      <div class="contact-pill"><i class="ti ti-map-pin"></i>Chennai, Tamil Nadu</div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="main-col">
+
+      <div class="section-block">
+        <div class="sec-title">Internship</div>
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Embedded Systems Intern</div>
+            <div class="job-date">2024 &nbsp;·&nbsp; 2 weeks</div>
+          </div>
+          <div class="job-co">InternPe</div>
+          <ul class="job-bullets">
+            <li>Built a digital thermometer using Arduino &amp; LM35 sensor with real-time temperature display</li>
+            <li>Designed a smart light system using LDR sensor for automatic brightness control</li>
+            <li>Developed an obstacle avoidance robot using ultrasonic sensors for autonomous movement</li>
+            <li>Implemented Bluetooth-based home automation system with mobile app control</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="sec-title">Projects</div>
+        <div class="proj">
+          <div class="proj-title">Touchless Calculator</div>
+          <div class="proj-tech">Arduino &nbsp;·&nbsp; Sensors</div>
+          <div class="proj-desc">Gesture-controlled calculator performing arithmetic operations without physical contact, using proximity/IR sensors for input detection.</div>
+        </div>
+        <div class="proj">
+          <div class="proj-title">Oscillator &amp; FM Modulator / Demodulator</div>
+          <div class="proj-tech">Analog Circuits &nbsp;·&nbsp; Ongoing</div>
+          <div class="proj-desc">Designing circuits for signal generation, FM modulation and demodulation — covering frequency analysis, carrier design, and envelope detection.</div>
+        </div>
+        <div class="proj">
+          <div class="proj-title">Hybrid Cryptography System</div>
+          <div class="proj-tech">C &nbsp;·&nbsp; Ongoing</div>
+          <div class="proj-desc">Multi-algorithm encryption/decryption system combining several cryptographic techniques for layered data security.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="side-col">
+
+      <div class="section-block">
+        <div class="sec-title">Education</div>
+        <div class="edu-name">Rajalakshmi Engineering College</div>
+        <div class="edu-deg">B.E. Electronics &amp; Communication Engg.</div>
+        <div class="edu-year">2024 – 2028 &nbsp;·&nbsp; 2nd Year</div>
+        <div class="cgpa">CGPA &nbsp;8.05</div>
+      </div>
+
+      <div class="section-block">
+        <div class="sec-title">Skills</div>
+        <div class="skill-row">
+          <div class="skill-cat">Languages</div>
+          <div class="skill-tags">
+            <span class="tag">C</span>
+            <span class="tag">C++</span>
+            <span class="tag">Python</span>
+            <span class="tag">MATLAB</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Tools</div>
+          <div class="skill-tags">
+            <span class="tag">Arduino IDE</span>
+            <span class="tag">LTSpice</span>
+            <span class="tag">Tinkercad</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Hardware</div>
+          <div class="skill-tags">
+            <span class="tag">Arduino</span>
+            <span class="tag">8051 MCU</span>
+            <span class="tag">Circuit Design</span>
+            <span class="tag">PCB Design</span>
+            <span class="tag">Sensors &amp; Actuators</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="sec-title">Certifications</div>
+        <div class="cert-line">
+          NPTEL — Internet of Things
+          <span class="cert-org">NPTEL</span>
+        </div>
+        <div class="cert-line">
+          NPTEL — Cloud Computing
+          <span class="cert-org">NPTEL</span>
+        </div>
+        <div class="cert-line">
+          Embedded Systems Internship
+          <span class="cert-org">InternPe</span>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="sec-title">Activities</div>
+        <span class="extra-tag">NSS / NCC Member</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>
